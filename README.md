@@ -24,7 +24,7 @@ Sur le poste
 | `training/`, `registry/` | Essais MLflow, choix et export du champion |
 | `api/`, `docker/`, `tests/` | API, image et tests |
 | `ci/`, `.github/`, `Jenkinsfile`, `jenkins/` | Les deux pipelines |
-| `docs/` | [Présentation](docs/presentation.pdf) et [réflexion](docs/REFLEXION.md) |
+| `docs/` | [Compte rendu](docs/compte-rendu.pdf), [présentation](docs/presentation.pdf) et [réflexion](docs/REFLEXION.md) |
 
 ## Installation (Python 3.11)
 
