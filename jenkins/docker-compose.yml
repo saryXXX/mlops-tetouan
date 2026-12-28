@@ -1,0 +1,15 @@
+# docker compose -f jenkins/docker-compose.yml up -d --build
+name: tetouan-jenkins
+services:
+  jenkins:
+    build: .
+    image: tetouan-jenkins:1.0
+    container_name: tetouan-jenkins
+    user: root                                      # pour utiliser le socket Docker
+    ports:
+      - "127.0.0.1:${JENKINS_PORT:-8081}:8080"      # joignable depuis ce PC seulement
+    volumes:
+      - jenkins_home:/var/jenkins_home              # jobs et historique conservés
+      - /var/run/docker.sock:/var/run/docker.sock   # piloter Docker Desktop
+volumes:
+  jenkins_home:
