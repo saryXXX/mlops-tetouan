@@ -4,16 +4,18 @@ Prédire la consommation électrique totale de la ville de Tétouan (Maroc) pour
 
 ## La chaîne
 
-```mermaid
-flowchart LR
-  subgraph PC["Sur le poste"]
-    D["data/"] --> T["training/<br/>8 essais MLflow"] --> R["registry/<br/>champion"] --> A["api/<br/>FastAPI"]
-  end
-  A -->|git push| E
-  subgraph CI["GitHub Actions et Jenkins"]
-    E["ci/<br/>réentraîner"] --> P["tests/<br/>15 tests"] --> I["docker/<br/>image"] --> V["vérifier<br/>l'API"]
-  end
-  V -->|develop, GitHub Actions| G[(GHCR)]
+```text
+Sur le poste
+  data/  ->  training/ (8 essais MLflow)  ->  registry/ (champion)  ->  api/ (FastAPI)
+                                                                          |
+                                                                       git push
+                                                                          v
+À chaque push, dans GitHub Actions et Jenkins
+  ci/ (réentraîner)  ->  tests/ (15 tests)  ->  docker/ (image)  ->  vérifier l'API
+                                                                          |
+                                              depuis develop, GitHub Actions seulement
+                                                                          v
+                                                                   publier dans GHCR
 ```
 
 | Dossier | Contenu |
