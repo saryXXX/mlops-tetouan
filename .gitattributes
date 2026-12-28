@@ -2,3 +2,5 @@
 *.csv -text
 *.sh text eol=lf
 Jenkinsfile text eol=lf
+*.pptx binary
+*.pdf binary
