@@ -6,7 +6,6 @@ Prédire la consommation électrique totale de la ville de Tétouan (Maroc) pour
 
 ```
 data/ -> training/ (essais MLflow) -> registry/ (champion) -> api/ -> docker/ -> CI (GitHub Actions, Jenkins)
-[  parties 1 à 3 : fait                                                 ]    [  à venir                   ]
 ```
 
 ## Installation (Python 3.11)
@@ -51,6 +50,29 @@ Si le port 8000 est pris : `$env:API_PORT = "8010"` avant `docker compose`.
 | `GET /docs` | Page de test Swagger |
 
 Une heure hors de 0-23, une date impossible ou un champ inconnu est refusé (422). Pour une autre année que 2017, la réponse contient un avertissement : le modèle n'a appris que 2017.
+
+## Intégration continue
+
+À chaque push, le même pipeline tourne à deux endroits :
+
+| Étape | GitHub Actions (`.github/workflows/ci.yml`) | Jenkins (`Jenkinsfile`) |
+|---|---|---|
+| Déclenchement | Push sur `develop` ou `projet-*` | Regarde GitHub toutes les minutes |
+| Installer, entraîner, tester | Job `tests` | Étapes `Installer`, `Entraîner`, `Tester` |
+| Construire l'image et interroger l'API | Job `image` | Étapes `Image`, `Vérifier` |
+| Publier l'image dans GHCR | Depuis `develop` seulement | Non, l'image reste sur le poste |
+
+- `ci/entrainer_ci.py` réentraîne le champion, car le modèle n'est pas dans Git. Il arrête le pipeline si la MAE sur le test dépasse 3 000.
+- `ci/verifier_image.sh` lance le conteneur et vérifie `/health` et `/predict`.
+
+Démarrer Jenkins, puis ouvrir http://localhost:8081 :
+
+```powershell
+docker compose -f jenkins/docker-compose.yml up -d --build
+docker exec tetouan-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+Le job `tetouan` est créé tout seul (`jenkins/job.xml`). Il construit chaque branche qui contient un `Jenkinsfile`.
 
 ## Résultats
 
