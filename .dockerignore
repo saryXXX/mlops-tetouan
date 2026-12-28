@@ -1,0 +1,5 @@
+# Tout exclure, puis n'autoriser que ce dont l'image a besoin
+*
+!requirements.txt
+!api/app.py
+!api/model/*.joblib

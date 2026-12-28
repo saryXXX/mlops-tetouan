@@ -1,0 +1,12 @@
+# docker compose -f docker/docker-compose.yml up -d --build
+name: tetouan
+services:
+  api:
+    build:
+      context: ..                      # la racine du projet
+      dockerfile: docker/Dockerfile
+    image: tetouan-api:1.0
+    container_name: tetouan-api
+    ports:
+      - "${API_PORT:-8000}:8000"       # API_PORT=8010 si le port 8000 est pris
+    restart: unless-stopped
