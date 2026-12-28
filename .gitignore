@@ -1,0 +1,22 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Python et Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# MLflow : runs et base locale
+mlruns/
+mlartifacts/
+mlflow.db*
+
+# Modèle exporté, régénéré par script
+api/model/
+
+# Secrets
+.env
+*.token
+token*.txt
