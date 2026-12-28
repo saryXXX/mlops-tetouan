@@ -4,9 +4,25 @@ Prédire la consommation électrique totale de la ville de Tétouan (Maroc) pour
 
 ## La chaîne
 
+```mermaid
+flowchart LR
+  subgraph PC["Sur le poste"]
+    D[data/] --> T["training/<br/>8 essais MLflow"] --> R["registry/<br/>champion"] --> A["api/<br/>FastAPI"]
+  end
+  A -->|git push| E
+  subgraph CI["GitHub Actions et Jenkins"]
+    E["ci/<br/>réentraîner"] --> P["tests/<br/>15 tests"] --> I["docker/<br/>image"] --> V["vérifier<br/>l'API"]
+  end
+  V -->|develop, GitHub Actions| G[(GHCR)]
 ```
-data/ -> training/ (essais MLflow) -> registry/ (champion) -> api/ -> docker/ -> CI (GitHub Actions, Jenkins)
-```
+
+| Dossier | Contenu |
+|---|---|
+| `data/`, `notebooks/` | Données brutes et exploration |
+| `training/`, `registry/` | Essais MLflow, choix et export du champion |
+| `api/`, `docker/`, `tests/` | API, image et tests |
+| `ci/`, `.github/`, `Jenkinsfile`, `jenkins/` | Les deux pipelines |
+| `docs/` | [Présentation](docs/presentation.pdf) et [réflexion](docs/REFLEXION.md) |
 
 ## Installation (Python 3.11)
 
