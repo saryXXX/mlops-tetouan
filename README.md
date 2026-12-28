@@ -7,7 +7,7 @@ Prédire la consommation électrique totale de la ville de Tétouan (Maroc) pour
 ```mermaid
 flowchart LR
   subgraph PC["Sur le poste"]
-    D[data/] --> T["training/<br/>8 essais MLflow"] --> R["registry/<br/>champion"] --> A["api/<br/>FastAPI"]
+    D["data/"] --> T["training/<br/>8 essais MLflow"] --> R["registry/<br/>champion"] --> A["api/<br/>FastAPI"]
   end
   A -->|git push| E
   subgraph CI["GitHub Actions et Jenkins"]
